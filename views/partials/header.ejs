@@ -1,20 +1,22 @@
 <!-- block header -->
-<nav class="navbar navbar-expand-xl border-bottom">
-    <div class="container-fluid">
-        <% if (config.theme.logo) { %>
-            <a href="/" class="text-decoration-none">
-                <img class="logo" src="/<%= config.theme.logo %>" alt="<%= config.siteTitleMeta %>">
-            </a>
-        <% } %>
+<nav class="navbar navbar-expand-lg border-bottom site-navbar">
+    <div class="container-fluid px-0">
+        <div class="d-flex align-items-center gap-2 site-brand">
+            <% if (config.theme.logo) { %>
+                <a href="/" class="text-decoration-none d-inline-flex align-items-center">
+                    <img class="logo site-logo" src="/<%= config.theme.logo %>" alt="<%= config.siteTitleMeta %>">
+                </a>
+            <% } %>
 
-        <span class="<%= config.theme.siteNameStyle %> fs-4 title-color site-name" id="component-site-name" style="text-transform: uppercase;"><%= config.siteName %></span>
+            <span class="<%= config.theme.siteNameStyle %> fs-4 title-color site-name" id="component-site-name" style="text-transform: uppercase;"><%= config.siteName %></span>
+        </div>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsMenu"
+        <button class="navbar-toggler site-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsMenu"
             aria-controls="navbarsMenu" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse flex-column ml-auto" id="navbarsMenu">
+        <div class="collapse navbar-collapse flex-column ms-auto" id="navbarsMenu">
             <ul class="navbar-nav">
                 <!-- block menu -->
                 <li class="nav-item">

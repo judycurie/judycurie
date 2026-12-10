@@ -63,6 +63,29 @@
       "icon": "assets/facebook200px.png",
       "link": "https://www.facebook.com/judyta.cichocka/",
       "name": "Facebook"
+    },
+    {
+      "svgIcon": "tiktok",
+      "link": "https://www.tiktok.com/@judycurie",
+      "name": "TikTok"
+    },
+    {
+      "svgIcon": "pinterest",
+      "link": "https://www.pinterest.com/judycurie/",
+      "name": "Pinterest"
+    },
+    {
+      "svgIcon": "cults3d",
+      "link": "https://cults3d.com/en/users/judycurie",
+      "name": "Cults3D"
     }
-  ]
+  ],
+  "footerButtons": {
+    "primary": {
+      "label": "Explore Digital Catalogue",
+      "sublabel": "Full catalogue of digital products · 3D print · Laser",
+      "actionLabel": "Enter",
+      "link": "https://creator-judycurie.ai.studio"
+    }
+  }
 }

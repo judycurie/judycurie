@@ -21,8 +21,18 @@ export interface NavConfigItem {
 
 export interface SocialItem {
   icon?: string;
+  svgIcon?: string;
   link: string;
   name: string;
+}
+
+export interface FooterButtonItem {
+  id?: string;
+  eyebrow?: string;
+  label: string;
+  sublabel?: string;
+  actionLabel?: string;
+  link: string;
 }
 
 export interface SiteConfig {
@@ -47,6 +57,10 @@ export interface SiteConfig {
   };
   nav: NavConfigItem[];
   social: SocialItem[];
+  footerButtons?: {
+    primary?: FooterButtonItem;
+    platforms?: FooterButtonItem[];
+  };
 }
 
 export interface ResolvedNavItem {
@@ -280,6 +294,62 @@ export function rewriteHtmlUrls(html: string, currentMdRelPath: string): string 
   );
 }
 
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function stripHtmlTags(value: string): string {
+  return value.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+export function wrapResponsiveTables(html: string): string {
+  return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (tableHtml) => {
+    const headers: string[] = [];
+    const theadMatch = tableHtml.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i);
+    if (theadMatch && theadMatch[1]) {
+      const thMatches = theadMatch[1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi);
+      for (const match of thMatches) {
+        headers.push(stripHtmlTags(match[1] ?? ''));
+      }
+    }
+
+    let enhancedTable = tableHtml;
+    if (headers.length > 0) {
+      enhancedTable = tableHtml.replace(
+        /<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i,
+        (tbodyFull, tbodyInner: string) => {
+          const updatedBody = tbodyInner.replace(
+            /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi,
+            (trFull, trInner: string) => {
+              let colIndex = 0;
+              const updatedCells = trInner.replace(
+                /<td(\b[^>]*)>/gi,
+                (_tdMatch, attrs: string) => {
+                  const label = headers[colIndex] ?? '';
+                  colIndex += 1;
+                  if (!label) {
+                    return `<td${attrs}>`;
+                  }
+                  return `<td${attrs} data-label="${escapeHtmlAttr(label)}">`;
+                }
+              );
+              return trFull.replace(trInner, updatedCells);
+            }
+          );
+          return tbodyFull.replace(tbodyInner, updatedBody);
+        }
+      );
+    }
+
+    const tableClass = headers.length > 0 ? 'table-scroll table-scroll--cards' : 'table-scroll';
+    return `<div class="${tableClass}" role="region" tabindex="0" aria-label="Data table">${enhancedTable}</div>`;
+  });
+}
+
 export function renderMarkdownFile(relMdPath: string): string {
   const absPath = path.join(DOCS_DIR, relMdPath);
   const raw = fs.readFileSync(absPath, 'utf-8');
@@ -288,7 +358,7 @@ export function renderMarkdownFile(relMdPath: string): string {
     gfm: true,
     breaks: false,
   }) as string;
-  return rewriteHtmlUrls(html, relMdPath);
+  return wrapResponsiveTables(rewriteHtmlUrls(html, relMdPath));
 }
 
 export function resolveMarkdownForRequest(reqPath: string): string | null {
