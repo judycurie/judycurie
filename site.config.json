@@ -44,7 +44,8 @@
       "children": [
         { "title": "NFT", "file": "nav/art/NFT.md" },
         { "title": "Exhibitions", "file": "nav/art/exhibitions.md" },
-        { "title": "Projects", "file": "nav/art/projects.md" }
+        { "title": "Projects", "file": "nav/art/projects.md" },
+        { "title": "Creator Catalogue", "file": "nav/art/creator-catalogue.md" }
       ]
     }
   ],
@@ -85,7 +86,7 @@
       "label": "Explore Digital Catalogue",
       "sublabel": "Full catalogue of digital products · 3D print · Laser",
       "actionLabel": "Enter",
-      "link": "https://creator-judycurie.ai.studio"
+      "link": "https://creator.judycurie.com/"
     }
   }
 }

@@ -261,6 +261,35 @@ video {
     user-select: none;
 }
 
+/* Creator Catalogue subpage inline CTA */
+.catalogue-page-cta {
+    margin: 1.65rem 0 2rem 0;
+}
+
+.catalogue-page-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 46px;
+    padding: 0.72rem 1.45rem;
+    border: 1.5px solid #0c0c0e;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0c0c0e !important;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none !important;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.catalogue-page-link:hover,
+.catalogue-page-link:focus {
+    background: #0c0c0e;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    transform: translateY(-1px);
+}
+
 .footer-cta-banner {
     width: 100%;
     padding: 0.45rem 0 0.65rem 0;
